@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ app_name }} - Chat IA</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                        <path d="M12 7c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 7c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/>
+                    </svg>
+                    <h1>{{ app_name }}</h1>
+                </div>
+                <p class="subtitle">Votre assistant IA personnel</p>
+            </div>
+        </div>
+
+        <!-- Chat Container -->
+        <div class="chat-container">
+            <div class="messages" id="messagesContainer">
+                <div class="message welcome-message">
+                    <div class="message-content">
+                        <h2>Bienvenue! 👋</h2>
+                        <p>Posez-moi n'importe quelle question et je vais vous aider du mieux que je peux.</p>
+                        <div class="quick-actions">
+                            <button class="quick-action" onclick="quickMessage('Bonjour, comment tu fonctionne?')">
+                                📚 Comment ça marche?
+                            </button>
+                            <button class="quick-action" onclick="quickMessage('Peux-tu m\'expliquer ce qu\'est l\'IA?')">
+                                🤖 Qu'est-ce que l'IA?
+                            </button>
+                            <button class="quick-action" onclick="quickMessage('Donne-moi une blague!')">
+                                😂 Raconte une blague
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-area">
+                <form id="chatForm" onsubmit="sendMessage(event)">
+                    <div class="input-wrapper">
+                        <input 
+                            type="text" 
+                            id="messageInput" 
+                            placeholder="Écrivez votre message..." 
+                            autocomplete="off"
+                            class="message-input"
+                        >
+                        <button type="submit" class="send-button" id="sendBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="status-bar" id="statusBar"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/chat.js"></script>
+</body>
+</html>
